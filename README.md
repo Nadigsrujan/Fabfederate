@@ -4,6 +4,54 @@ A local research project for predicting measured CNC milling-tool wear. It prepa
 
 The React website is in `frontend/`. The Python backend and scientific calculations are in `src/`. Packaging maps that directory to the import name `fabfederate`, preserving the saved models’ Python module names. Generated data and models are stored separately. This is the project's single README; the supplied PDFs remain untouched.
 
+## Studio and client portal (demo for two laptops and phones)
+
+FabFederate has two sides, chosen on the home page:
+
+* **Client portal** (`#/client`): for member companies. It shows machine health and "change the tool
+  soon" alerts, CSV upload or a live sensor feed, sync schedules (manual, daily, weekly, monthly,
+  end of quarter), a maintenance planner, an activity log and a savings calculator. It is built
+  mobile-first.
+* **FabFederate Studio** (`#/studio`): for the team that runs the federation. It shows members and
+  data quality, lets you run federated training rounds and release or roll back model versions,
+  and has a **Methodology** tab with a technical view and a stakeholder/SDG 9 view of how data
+  flows. The original research workspace is linked from Studio.
+
+The demo federation (four fictional companies in the medical, aerospace, automotive and general
+sectors, eight machines) replays the public NUAA milling data. That data is committed with the
+code, so no download is needed. See `docs/product/stakeholder_guide.md` for the plain-language
+guide and `docs/product/portal_plan.md` for the design.
+
+**Laptop 1 (the hub)** needs Python 3.12 and Node.js 24:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\demo\start-hub.ps1
+```
+
+The first run installs everything, builds the web app, creates the demo federation (about 30 s)
+and serves the app on your Wi-Fi. It prints the addresses to use. Add `-Reset` to rebuild the demo
+data. On macOS or Linux, run `./tools/demo/start-hub.sh`.
+
+**Laptop 2 (client side):** clone the repository, then
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\demo\start-client.ps1 -Hub <hub-ip>
+```
+
+This checks the hub and opens the client portal; nothing else needs installing. With `-Local` it
+runs this clone's web app (needs Node.js) and sends all data to the hub. Phones on the same Wi-Fi
+on that laptop then use `http://<laptop-2-ip>:5173`.
+
+**Phones:** press **Open on phone** and scan the QR code. Choose *Add to Home Screen* to get an
+app icon (the app is a PWA).
+
+If another device cannot connect, allow the port on the hub once (admin PowerShell):
+`New-NetFirewallRule -DisplayName "FabFederate 8000" -Direction Inbound -Protocol TCP -LocalPort 8000 -Action Allow -Profile Private`.
+There is no login, so use the demo only on a trusted network.
+
+Useful commands: `python -m fabfederate portal init|reset|round|tick` and
+`python -m fabfederate serve --host 0.0.0.0 --port 8000`.
+
 ## Where everything is
 
 | What you need | Location |

@@ -123,9 +123,26 @@ class Store:
             self.write_vault(org_id, machine_id, combined)
             return combined
 
+    def archive_vault(self, org_id: str, machine_id: str) -> None:
+        """Tool change: move the finished tool life to the archive so wear restarts but labels are kept."""
+        with self.lock:
+            path = self.vault_path(org_id, machine_id)
+            frame = self.read_vault(org_id, machine_id)
+            archive = path.with_name(f'{machine_id}.archive.parquet')
+            if len(frame):
+                old = pd.read_parquet(archive) if archive.exists() else frame.iloc[0:0]
+                pd.concat([old, frame], ignore_index=True).to_parquet(archive, index=False)
+            self.write_vault(org_id, machine_id, frame.iloc[0:0])
+
     def org_frames(self, org_id: str) -> dict[str, pd.DataFrame]:
-        return {m['id']: self.read_vault(org_id, m['id'])
-                for m in self.q('SELECT id FROM machines WHERE org_id=?', (org_id,))}
+        """Every tool life per machine (archive first, then the current vault), in time order."""
+        frames = {}
+        for m in self.q('SELECT id FROM machines WHERE org_id=?', (org_id,)):
+            current = self.read_vault(org_id, m['id'])
+            archive = self.vault_path(org_id, m['id']).with_name(f"{m['id']}.archive.parquet")
+            frames[m['id']] = pd.concat([pd.read_parquet(archive), current], ignore_index=True) \
+                if archive.exists() else current
+        return frames
 
     def new_upload_id(self) -> str:
         return 'up-' + uuid4().hex[:10]

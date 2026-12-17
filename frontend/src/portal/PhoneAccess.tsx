@@ -10,6 +10,8 @@ export function usePhoneUrl(path: string = window.location.hash || "#/client") {
     const host = window.location.hostname;
     const port = window.location.port;
     if (host !== "localhost" && host !== "127.0.0.1") { setUrl(`${window.location.origin}/${path}`); return; }
+    const lanHost = import.meta.env.VITE_LAN_HOST as string | undefined; // set by start-client.ps1 -Local
+    if (lanHost) { setUrl(`${window.location.protocol}//${lanHost}${port ? `:${port}` : ""}/${path}`); return; }
     portalApi.meta().then((meta) => {
       const address = meta.lan_addresses[0];
       setUrl(address ? `${window.location.protocol}//${address}${port ? `:${port}` : ""}/${path}` : null);

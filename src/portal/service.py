@@ -138,6 +138,8 @@ def parse_csv(text: str) -> pd.DataFrame:
         frame[name] = pd.to_numeric(frame[name], errors='coerce')
     if frame[FEATURES].isna().any().any() or not np.isfinite(frame[FEATURES].to_numpy(float)).all():
         raise PortalError('Sensor columns must be finite numbers in every row')
+    if 'measured_wear_mm' in frame and frame.measured_wear_mm.dropna().gt(0.8).mean() > 0.5:
+        raise PortalError('measured_wear_mm looks like micrometres (values above 0.8). Convert to millimetres.')
     if 'measured_wear_mm' in frame and ((frame.measured_wear_mm < 0) | (frame.measured_wear_mm > 2)).any():
         raise PortalError('measured_wear_mm must be between 0 and 2 mm')
     return frame
@@ -145,7 +147,7 @@ def parse_csv(text: str) -> pd.DataFrame:
 
 def ingest_csv(store: Store, org_id: str, machine_id: str, text: str, filename: str | None = None) -> dict:
     import hashlib
-    digest = hashlib.sha256(text.encode('utf-8')).hexdigest()
+    digest = hashlib.sha256(text.replace('\r\n', '\n').strip().encode('utf-8')).hexdigest()
     duplicate = store.one('SELECT created_at FROM uploads WHERE machine_id=? AND content_hash=?', (machine_id, digest))
     if duplicate:
         raise PortalError(f'This exact file was already uploaded for this machine on {duplicate["created_at"][:10]}.')
@@ -164,8 +166,6 @@ def ingest_csv(store: Store, org_id: str, machine_id: str, text: str, filename: 
     readings = frame[['at', 'cut_minutes', *FEATURES, 'measured_wear_mm']].copy()
     readings['predicted_wear_mm'] = np.nan
     readings['model_version'] = np.nan
-    if 'measured_wear_mm' in frame and frame.measured_wear_mm.dropna().gt(0.8).mean() > 0.5:
-        raise PortalError('measured_wear_mm looks like micrometres (values above 0.8). Convert to millimetres.')
     upload = ingest(store, org_id, machine_id, readings, 'csv', note=filename)
     store.run('UPDATE uploads SET content_hash=? WHERE id=?', (digest, upload['id']))
     _auto_contribute(store, org_id)
@@ -200,9 +200,9 @@ def reset_demo_machine(store: Store, org_id: str, machine_id: str) -> dict:
     """Simulate an insert change: archive readings and restart the demo feed."""
     machine = get_machine(store, org_id, machine_id)
     frame = store.read_vault(org_id, machine_id)
-    store.write_vault(org_id, machine_id, frame.iloc[0:0])
+    store.archive_vault(org_id, machine_id)
     store.run('UPDATE machines SET demo_cursor=0 WHERE id=?', (machine_id,))
-    store.log('client', 'tool_change', f'Insert changed on "{machine["name"]}" ({len(frame)} readings archived)', org_id)
+    store.log('client', 'tool_change', f'Insert changed on "{machine["name"]}" ({len(frame)} readings kept for training)', org_id)
     if machine.get('demo_source'):
         stream_demo_batch(store, org_id, machine_id)
     return get_machine(store, org_id, machine_id)
@@ -272,7 +272,7 @@ def org_summary(store: Store, org_id: str, series_points: int = 60) -> dict:
     insights = machine_insights(store, org_id, series_points)
     counts = {status: sum(1 for i in insights if i['status'] == status) for status in STATUS_ORDER}
     rounds = [r for r in store.q('SELECT id, finished_at, new_version, participants, status, benchmark_mae_after '
-                                 'FROM rounds WHERE status="complete" ORDER BY id DESC')
+                                 "FROM rounds WHERE status='complete' ORDER BY id DESC")
               if org_id in json.loads(r['participants'])]
     acks = {(a['machine_id'], a['status']) for a in store.q('SELECT * FROM acks WHERE org_id=?', (org_id,))}
     for insight in insights:
@@ -404,7 +404,7 @@ def leave_federation(store: Store, org_id: str) -> dict:
     for table in ('maintenance', 'acks', 'uploads', 'machines'):
         store.run(f'DELETE FROM {table} WHERE org_id=?', (org_id,))
     store.run('DELETE FROM orgs WHERE id=?', (org_id,))
-    store.log('hub', 'left', f'{org["name"]} left the federation; vault deleted', None, org_id=org_id)
+    store.log('hub', 'left', f'{org["name"]} left the federation; vault deleted', None, left_org=org_id)
     return dict(deleted=org_id)
 
 

@@ -77,7 +77,7 @@ class RoundIn(Strict):
 
 
 def lan_addresses() -> list[str]:
-    addresses = set()
+    addresses, primary = set(), None
     try:
         for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
             addresses.add(info[4][0])
@@ -86,13 +86,15 @@ def lan_addresses() -> list[str]:
     try:  # the address of the default route, which is usually the Wi-Fi/LAN adapter
         probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         probe.connect(('10.255.255.255', 1))
-        addresses.add(probe.getsockname()[0])
+        primary = probe.getsockname()[0]
+        addresses.add(primary)
         probe.close()
     except OSError:
         pass
     private = [a for a in addresses if a.startswith(('192.168.', '10.')) or
                (a.startswith('172.') and 16 <= int(a.split('.')[1]) <= 31)]
-    return sorted(private)
+    # The default-route adapter first: virtual WSL/Hyper-V adapters are unreachable from phones.
+    return sorted(private, key=lambda a: (a != primary, a))
 
 
 def start_scheduler(store: Store, interval: float = 60.0) -> None:

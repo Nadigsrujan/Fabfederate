@@ -69,7 +69,7 @@ def member_dataset(store: Store, org_id: str, eligible_statuses=('queued', 'cont
                if u['status'] in eligible_statuses}
     train, validation = [], []
     for frame in store.org_frames(org_id).values():
-        labelled = frame[frame.upload_id.isin(uploads) & frame.measured_wear_mm.notna()].sort_values('seq')
+        labelled = frame[frame.upload_id.isin(uploads) & frame.measured_wear_mm.notna()]  # already in time order
         if len(labelled) < 10:
             continue
         cut = int(len(labelled) * (1 - VALIDATION_FRACTION))

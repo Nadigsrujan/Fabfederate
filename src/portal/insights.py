@@ -65,7 +65,7 @@ def machine_insight(machine: dict, org: dict, frame: pd.DataFrame, feature_low=N
                 signals.append(dict(kind='sensor_range', feature=name, share=float(share),
                                     message=f'{name} is outside the model\'s training range in {share:.0%} '
                                             'of recent readings. Check the sensor before trusting the estimate.'))
-    vibration = frame[['vibration_x', 'vibration_y']].to_numpy(dtype=float)
+    vibration = np.abs(frame[['vibration_x', 'vibration_y']].to_numpy(dtype=float))  # signed signal: compare magnitude
     if len(vibration) > 100:
         recent, earlier = vibration[-50:].mean(), vibration[:-50].mean()
         if earlier > 0 and recent > 1.5 * earlier:
@@ -101,11 +101,12 @@ def _advice(status, current, limit, remaining, shifts, sector):
         return ('Wear limit reached', f'Estimated flank wear {current:.3f} mm is at or above the {sector_label} '
                 f'limit of {limit:.2f} mm. Stop and change the insert before the next part; confirm under a microscope.')
     eta = _eta_text(remaining, shifts)
+    when = 'soon' if remaining is None else f'in about {eta}'
     if status == 'replace_soon':
-        return (f'Tool change due {eta}', f'Plan an insert change {eta}. Keep spare inserts at the machine '
+        return (f'Tool change due {when}', f'Plan an insert change {when}. Keep spare inserts at the machine '
                 'and inspect the edge at the next stop.')
     if status == 'watch':
-        return (f'Approaching limit {eta}', f'Wear is rising towards the {limit:.2f} mm limit. Schedule an '
+        return (f'Approaching limit {when}', f'Wear is rising towards the {limit:.2f} mm limit. Schedule an '
                 'inspection and order inserts.')
     return ('Healthy', f'Wear {current:.3f} mm is well below the {limit:.2f} mm limit'
             + (f'; about {eta} of cutting left.' if remaining is not None else '.'))
@@ -115,10 +116,10 @@ def _eta_text(remaining, shifts):
     if remaining is None:
         return 'soon'
     if remaining < 60:
-        return f'in about {remaining:.0f} cutting minutes'
+        return f'{remaining:.0f} cutting minutes'
     if shifts is not None and shifts >= 1:
-        return f'in about {shifts:.1f} shifts ({remaining / 60:.1f} cutting hours)'
-    return f'in about {remaining / 60:.1f} cutting hours'
+        return f'{shifts:.1f} shifts ({remaining / 60:.1f} cutting hours)'
+    return f'{remaining / 60:.1f} cutting hours'
 
 
 def sync_state(org: dict, uploads: list[dict], reference: datetime | None = None) -> dict:

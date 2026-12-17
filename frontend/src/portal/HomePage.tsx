@@ -13,7 +13,6 @@ export function HomePage() {
       <PhoneAccess path="#/client" />
     </header>
     <section className="home-hero">
-      <p className="home-kicker">Shared learning for CNC tool wear</p>
       <h1>Factories learn together.<br /><span>Their data stays home.</span></h1>
       <p className="home-lede">Member workshops send sensor readings into their own private vault. FabFederate trains one wear model
         across all of them without moving their data, and sends every member early warnings before a cutting tool wears out.</p>

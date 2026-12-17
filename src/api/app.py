@@ -351,7 +351,7 @@ def create_app(experiments_root: Path | None = None) -> FastAPI:
         directory = _contained(root, 'feedback')
         directory.mkdir(parents=True, exist_ok=True)
         target = _contained(directory, 'measurements.jsonl')
-        descriptor = os.open(target, os.O_APPEND | os.O_CREAT | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
+        descriptor = os.open(target, os.O_APPEND | os.O_CREAT | os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0), 0o600)
         try:
             os.write(descriptor, (json.dumps(_finite(record), allow_nan=False) + '\n').encode())
         finally:
