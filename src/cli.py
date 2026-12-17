@@ -34,6 +34,11 @@ def parser():
         if command == "explain":
             entry.add_argument("--background", type=Path, required=True,
                                help="Prepared Parquet table with explicit train split")
+    portal = commands.add_parser("portal", help="Studio/client portal demo data and training")
+    portal.add_argument("action", choices=["init", "reset", "round", "tick"])
+    serve = commands.add_parser("serve", help="Serve the API and built web app (LAN/phones: --host 0.0.0.0)")
+    serve.add_argument("--host", default="127.0.0.1")
+    serve.add_argument("--port", type=int, default=8000)
     campus = commands.add_parser("campus-validate", help="Validate approved read-only recordings")
     campus.add_argument("--manifest", type=Path, required=True)
     campus.add_argument("--model", type=Path, required=True)
@@ -44,6 +49,27 @@ def parser():
 def main(argv=None):
     args = parser().parse_args(argv)
     try:
+        if args.command == "portal":
+            from fabfederate.portal.store import Store
+            from fabfederate.portal import service
+            store = Store()
+            if args.action in ("init", "reset"):
+                result = service.seed_demo(store, reset=args.action == "reset")
+            elif args.action == "round":
+                result = service.start_round(store, trigger="cli")
+            else:
+                result = service.scheduler_tick(store)
+            print(json.dumps(result, indent=2, default=str))
+            return 0
+        if args.command == "serve":
+            import uvicorn
+            from fabfederate.portal.router import lan_addresses
+            print(f"FabFederate on http://127.0.0.1:{args.port}")
+            if args.host == "0.0.0.0":
+                for address in lan_addresses():
+                    print(f"  same Wi-Fi / phones:  http://{address}:{args.port}")
+            uvicorn.run("fabfederate.api.app:app", host=args.host, port=args.port)
+            return 0
         if args.command == "download":
             from fabfederate.data.acquisition import acquire_nasa
             if args.dataset == 'uniwear':

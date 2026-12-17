@@ -1,0 +1,27 @@
+/* Shared portal styles: home page and the phone-access dialog. Uses tokens from globals.css. */
+.home-page { min-height: 100dvh; display: flex; flex-direction: column; gap: clamp(28px, 5vw, 56px); padding: clamp(18px, 4vw, 56px); max-width: 1180px; margin: 0 auto; }
+.home-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.home-brand { font-family: var(--font-display); font-size: 22px; letter-spacing: .02em; }
+.home-kicker { color: var(--primary); text-transform: uppercase; letter-spacing: .14em; font-size: 12px; margin: 0 0 14px; }
+.home-hero h1 { font-family: var(--font-display); font-size: clamp(34px, 6vw, 68px); line-height: 1.02; margin: 0; }
+.home-hero h1 span { color: var(--primary); }
+.home-lede { color: var(--muted-foreground); max-width: 62ch; font-size: clamp(15px, 1.6vw, 18px); line-height: 1.6; margin-top: 20px; }
+.home-roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; }
+.home-role { display: flex; flex-direction: column; gap: 12px; padding: clamp(20px, 3vw, 32px); background: var(--card); border: 1px solid var(--border); border-radius: calc(var(--radius) * 3); color: inherit; text-decoration: none; transition: border-color .2s, transform .2s; }
+.home-role:hover, .home-role:focus-visible { border-color: var(--primary); transform: translateY(-2px); }
+.home-role svg { color: var(--primary); }
+.home-role h2 { font-family: var(--font-display); font-size: 24px; margin: 0; }
+.home-role p { color: var(--muted-foreground); line-height: 1.55; margin: 0; flex: 1; }
+.home-role span { display: inline-flex; align-items: center; gap: 8px; color: var(--primary); font-weight: 600; }
+.home-footer { display: flex; align-items: center; gap: 8px; color: var(--muted-foreground); font-size: 13px; margin-top: auto; }
+
+.phone-access-button { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px; border: 1px solid var(--border); background: var(--secondary); color: var(--foreground); border-radius: var(--radius); cursor: pointer; font: inherit; font-size: 14px; }
+.phone-access-button:hover { border-color: var(--primary); }
+.phone-access-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(8, 10, 7, .72); display: grid; place-items: center; padding: 16px; }
+.phone-access-card { position: relative; width: min(380px, 100%); background: var(--card); border: 1px solid var(--border); border-radius: calc(var(--radius) * 3); padding: 26px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.phone-access-card h2 { font-family: var(--font-display); margin: 0; font-size: 22px; }
+.phone-access-card p { color: var(--muted-foreground); margin: 0; line-height: 1.5; }
+.phone-access-card img, .phone-access-qr-placeholder { width: 240px; height: 240px; border-radius: 6px; background: var(--foreground); }
+.phone-access-card code { font-size: 13px; color: var(--primary); word-break: break-all; }
+.phone-access-hint { font-size: 13px; }
+.phone-access-close { position: absolute; top: 10px; right: 10px; background: none; border: 0; color: var(--muted-foreground); cursor: pointer; padding: 6px; }

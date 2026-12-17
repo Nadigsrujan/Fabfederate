@@ -368,7 +368,22 @@ def create_app(experiments_root: Path | None = None) -> FastAPI:
         return FileResponse(report_path, media_type='text/markdown',
                             filename=f'fabfederate-{identifier}-report.md')
 
+    _mount_portal(application)
     return application
+
+
+def _mount_portal(application: FastAPI) -> None:
+    """Studio/client portal API plus the built web app (for LAN and phone access)."""
+    from fastapi.staticfiles import StaticFiles
+    from fabfederate.portal.router import create_router, start_scheduler
+    from fabfederate.portal.store import Store
+
+    store = Store()
+    application.include_router(create_router(store))
+    start_scheduler(store)
+    dist = Path(os.environ.get('FABFEDERATE_WEB_DIST') or Path(__file__).resolve().parents[2] / 'frontend' / 'dist')
+    if (dist / 'index.html').is_file():
+        application.mount('/', StaticFiles(directory=dist, html=True), name='web')
 
 
 app = create_app()
