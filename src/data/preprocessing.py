@@ -78,6 +78,8 @@ def prepare_dataset(runs, output_dir: Path, config: dict) -> PreparedData:
             except ValueError as error:
                 exclusions.append({"run_id": run.run_id, "window_id": index, "reason": str(error)})
                 continue
+            if config.get("include_settings", False):
+                features.update({f"cut__{key.lower()}": float(value) for key, value in sorted(run.settings.items())})
             names = list(features)
             if feature_names is None:
                 feature_names = names

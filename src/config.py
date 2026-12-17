@@ -27,6 +27,7 @@ DEFAULTS = {
     "scenarios": ["iid", "condition", "quantity", "label", "few_shot"],
     "few_shot_groups": 1,
     "spectral": False,
+    "include_settings": False,  # cutting settings (depth, feed, material) as predictors
     "hidden_dims": [64, 32],
     "dropout": 0.1,
     "learning_rate": 0.001,

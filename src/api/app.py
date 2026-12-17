@@ -196,7 +196,7 @@ def create_app(experiments_root: Path | None = None) -> FastAPI:
                 items.append({'id': child.name, 'status': 'complete', **choices(manifest)})
             except HTTPException:
                 continue
-        default = next((preferred for preferred in ('nasa-optimized', 'nasa-final')
+        default = next((preferred for preferred in ('uniwear-nuaa', 'nasa-optimized', 'nasa-final')
                         if any(x['id'] == preferred for x in items)),
                        items[0]['id'] if items else None)
         return _finite({'experiments': [{**item, 'default': item['id'] == default}

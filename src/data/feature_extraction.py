@@ -25,11 +25,16 @@ def extract_window_features(signals, spectral=False, sampling_hz=None):
         features = {"mean": float(values.mean()), "rms": float(np.sqrt(np.mean(values ** 2))),
                     "std": float(np.sqrt(variance)), "variance": variance,
                     "peak_to_peak": float(np.ptp(values)),
-                    "kurtosis": float(np.mean(centered ** 4) / variance ** 2 - 3)}
+                    "kurtosis": float(np.mean(centered ** 4) / variance ** 2 - 3),
+                    "skewness": float(np.mean(centered ** 3) / variance ** 1.5),
+                    "crest_factor": float(np.max(np.abs(values)) / np.sqrt(np.mean(values ** 2))),
+                    "shape_factor": float(np.sqrt(np.mean(values ** 2)) / np.mean(np.abs(values)))}
         if spectral:
             power = np.abs(np.fft.rfft(centered)) ** 2
             frequencies = np.fft.rfftfreq(len(values), 1 / sampling_hz)
-            features.update({"dominant_hz": float(frequencies[np.argmax(power)]),
+            share = power[power > 0] / power.sum()
+            features.update({"spectral_entropy": float(-np.sum(share * np.log2(share)) / np.log2(len(power))),
+                             "dominant_hz": float(frequencies[np.argmax(power)]),
                              "spectral_centroid_hz": float(np.sum(frequencies * power) / power.sum()),
                              "spectral_power": float(power.sum() / len(values) ** 2)})
         if not np.isfinite(list(features.values())).all():

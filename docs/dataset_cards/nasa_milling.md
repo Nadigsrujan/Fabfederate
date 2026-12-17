@@ -60,10 +60,12 @@ intervals (p. 1). A microscope was used, and Figure 6 explicitly labels VB in mm
 interpolation, progression synthesis, or reassignment of later measurements is
 performed. A run's windows share its label and are dependent observations.
 
-The baseline feature schema has 36 predictors: mean, RMS, population standard
-deviation, population variance, peak-to-peak, and biased Fisher excess kurtosis
+The baseline feature schema has 54 predictors: mean, RMS, population standard
+deviation, population variance, peak-to-peak, biased Fisher excess kurtosis,
+skewness, crest factor and shape factor
 for each of six channels, ordered by channel then statistic. Settings define
-documented domains; they are not predictors in this initial implementation.
+documented domains; they are predictors (`cut__doc`, `cut__feed`, `cut__material`) only
+when `include_settings` is on, as in the optimized and spectral studies.
 Identifiers, source time, labels, split and client ownership are metadata. No
 normalization, filtering, imputation, scaling, or feature selection is fitted
 here. The model bundle fits its common preprocessing from training rows only.

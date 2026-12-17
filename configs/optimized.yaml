@@ -14,3 +14,4 @@ mu_grid: [0.0, 0.001, 0.01]
 optimize_baselines: true
 explanation_samples: 2
 max_background: 16
+include_settings: true
