@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { AlertTriangle, Loader2, RefreshCw } from "lucide-react";
 import { statusColor, statusLabel } from "@/portal/api";
+import { TitleBlock, WearDimension } from "@/portal/drawing";
 import type { MachineInsight, PortalMeta, SectorId, Status, Upload } from "@/portal/types";
 
 export const ORG_KEY = "ff.client.org";
@@ -63,23 +64,18 @@ export function StatusPill({ status }: { status: Status }) {
   return <span className="c-status" style={{ "--tone": statusColor[status] } as CSSProperties}><i aria-hidden="true" />{statusLabel[status]}</span>;
 }
 
-/** Ring showing remaining tool health (1 = fresh insert). */
+/** Remaining tool life as a plain number (1 = fresh insert). */
 export function HealthRing({ health, status, size = 64 }: { health: number | null; status: Status; size?: number }) {
-  const r = 26; const c = 2 * Math.PI * r; const value = health == null ? 0 : Math.max(0, Math.min(1, health));
-  return <svg className="c-ring" width={size} height={size} viewBox="0 0 64 64" role="img" aria-label={health == null ? "Tool health not known yet" : `Tool health ${Math.round(value * 100)} percent`}>
-    <circle cx="32" cy="32" r={r} fill="none" stroke="var(--border)" strokeWidth="6" />
-    <circle cx="32" cy="32" r={r} fill="none" stroke={statusColor[status]} strokeWidth="6" strokeLinecap="butt"
-      strokeDasharray={`${c * value} ${c}`} transform="rotate(-90 32 32)" />
-    <text x="32" y="36" textAnchor="middle" fontSize="15" fontWeight="600" fill="var(--foreground)">{health == null ? "–" : `${Math.round(value * 100)}%`}</text>
-  </svg>;
+  const value = health == null ? null : Math.round(Math.max(0, Math.min(1, health)) * 100);
+  return <p className={`c-health${size > 70 ? " large" : ""}`} style={{ "--tone": statusColor[status] } as CSSProperties}
+    role="img" aria-label={value == null ? "Tool health not known yet" : `Tool health ${value} percent`}>
+    <strong aria-hidden="true">{value == null ? "–" : `${value}%`}</strong><span aria-hidden="true">tool life left</span>
+  </p>;
 }
 
-/** Wear vs limit bar. */
+/** Wear vs limit, drawn as a dimensioned callout. */
 export function WearBar({ wear, limit, status }: { wear: number | null; limit: number; status: Status }) {
-  const share = wear == null ? 0 : Math.min(1, wear / limit);
-  return <div className="c-wearbar" role="meter" aria-valuemin={0} aria-valuemax={limit} aria-valuenow={wear ?? 0} aria-label="Wear compared with your limit">
-    <span style={{ width: `${share * 100}%`, background: statusColor[status] }} />
-  </div>;
+  return <WearDimension wear={wear} limit={limit} status={status} />;
 }
 
 export function Loading({ label = "Loading…" }: { label?: string }) {
@@ -145,7 +141,7 @@ export function usePolling<T>(load: () => Promise<T>, deps: unknown[], interval 
 
 export function PageIntro({ title, children, actions }: { title: string; children: ReactNode; actions?: ReactNode }) {
   return <header className="c-intro">
-    <div><h1>{title}</h1><p>{children}</p></div>
-    {actions && <div className="c-intro-actions">{actions}</div>}
+    <div className="c-intro-text"><h1>{title}</h1><p>{children}</p>{actions && <div className="c-intro-actions">{actions}</div>}</div>
+    <TitleBlock />
   </header>;
 }

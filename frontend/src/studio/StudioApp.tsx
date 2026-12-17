@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { BookOpenText, Boxes, BrainCircuit, Building2, FlaskConical, Home, LayoutDashboard, MoreHorizontal, Network, RotateCcw } from "lucide-react";
 import { portalApi } from "@/portal/api";
 import { PhoneAccess } from "@/portal/PhoneAccess";
+import { TitleBlockProvider } from "@/portal/drawing";
 import "@/portal/portal.css";
 import "./studio.css";
 import { ConfirmButton, friendlyError, useLoad } from "./ui";
@@ -38,12 +39,21 @@ export function StudioApp({ segments }: { segments: string[] }) {
   const mainRef = useRef<HTMLElement>(null);
   useEffect(() => { document.title = `${TABS.find((item) => item.id === tab)?.label ?? "Studio"} · FabFederate Studio`; }, [tab]);
 
+  const today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const sheet = TABS.findIndex((item) => item.id === tab) + 1;
+  const titleRows = [
+    { label: "Drawing", value: "FabFederate Studio" },
+    { label: "Sheet", value: `${sheet} of ${TABS.length}` },
+    { label: "Model in service", value: meta.data?.deployed_version ? `v${meta.data.deployed_version}` : "none yet" },
+    { label: "Date", value: today },
+  ];
+
   return <div className="st-shell">
     <a href="#studio-main" className="skip-link" onClick={(event) => { event.preventDefault(); mainRef.current?.focus(); }}>Skip to content</a>
-    <aside className="st-rail" aria-label="Studio navigation">
+    <header className="st-appbar">
       <a className="st-brand" href="#/" aria-label="FabFederate home">
-        <span className="brand-icon" aria-hidden="true"><FlaskConical size={18} /></span>
-        <span>FabFederate<small>Studio · for the creators</small></span>
+        <span className="brand-icon" aria-hidden="true"><FlaskConical size={17} /></span>
+        <span>FabFederate <small>Studio</small></span>
       </a>
       <nav className="st-nav" aria-label="Studio sections">
         {TABS.map(({ id, label, short, icon: Icon }) =>
@@ -52,25 +62,23 @@ export function StudioApp({ segments }: { segments: string[] }) {
           </a>)}
         <a href="#overview" className="st-nav-item st-nav-research"><BookOpenText size={17} aria-hidden="true" /><span className="st-nav-long">Research evidence</span><span className="st-nav-short">Research</span></a>
       </nav>
-      <p className="st-rail-note">Studio sees counts, quality and model scores. Member sensor readings never leave their own vault.</p>
-    </aside>
+      <div className="st-bar-actions">
+        <a className="st-home-link" href="#/" aria-label="FabFederate home"><Home size={16} /></a>
+        <PhoneAccess path={`#/studio/${tab}`} label="Open on phone" />
+        <StudioMenu onReset={changed} />
+      </div>
+    </header>
 
-    <div className="st-workspace">
-      <header className="st-topbar">
-        <a className="st-home-link" href="#/"><Home size={15} /> <span>Home</span></a>
-        <div className="st-topbar-actions">
-          <PhoneAccess path={`#/studio/${tab}`} label="Open on phone" />
-          <StudioMenu onReset={changed} />
-        </div>
-      </header>
+    <TitleBlockProvider rows={titleRows}>
       <main id="studio-main" ref={mainRef} tabIndex={-1} className="st-main">
         {tab === "overview" && <OverviewPage {...props} />}
         {tab === "members" && <MembersPage {...props} />}
         {tab === "training" && <TrainingPage {...props} />}
         {tab === "models" && <ModelsPage {...props} />}
         {tab === "methodology" && <MethodologyPage {...props} />}
+        <p className="st-foot">Studio sees counts, quality and model scores. Member sensor readings never leave their own vault.</p>
       </main>
-    </div>
+    </TitleBlockProvider>
   </div>;
 }
 
