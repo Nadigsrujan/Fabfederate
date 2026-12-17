@@ -27,7 +27,7 @@ export function PhoneAccess({ path, label = "Open on phone" }: { path?: string; 
   const [image, setImage] = useState("");
   useEffect(() => {
     if (!url || !open) return;
-    QRCode.toDataURL(url, { margin: 1, width: 240, color: { dark: "#10140f", light: "#f0eee1" } }).then(setImage).catch(() => setImage(""));
+    QRCode.toDataURL(url, { margin: 1, width: 240, color: { dark: "#14181f", light: "#ffffff" } }).then(setImage).catch(() => setImage(""));
   }, [url, open]);
   return <>
     <button type="button" className="phone-access-button" onClick={() => setOpen(true)}><Smartphone size={15} /> <span>{label}</span></button>

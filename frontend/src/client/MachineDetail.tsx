@@ -3,6 +3,7 @@ import { AlertTriangle, ArrowLeft, CalendarPlus, Download, FileUp, Radio, Wrench
 import { portalApi, timeAgo } from "@/portal/api";
 import { useClient } from "./ClientApp";
 import { WearChart } from "./WearChart";
+import { TitleBlock } from "@/portal/drawing";
 import { ErrorState, HealthRing, Loading, NoteLine, StatusPill, WearBar, dateTime, mm, orgHref, sourceLabel, suggestedChange, timeLeft, toLocalInput, uploadStatus, useAction, usePolling } from "./shared";
 
 const MAX_BYTES = 5_000_000;
@@ -27,7 +28,7 @@ export function MachineDetail({ machineId }: { machineId: string }) {
     {back}
     <header className="c-detail-head">
       <div><h1>{m.machine_name}</h1><p className="c-muted">{[m.machine.machine_type, m.machine.material, m.machine.tool].filter(Boolean).join(" · ") || "Machine details not set"}</p></div>
-      <StatusPill status={m.status} />
+      <div className="c-detail-side"><StatusPill status={m.status} /><TitleBlock /></div>
     </header>
     <p className="c-lede">See how worn the cutting tool is, where it is heading, and what to do next.</p>
 
@@ -37,13 +38,14 @@ export function MachineDetail({ machineId }: { machineId: string }) {
         <h2>{m.headline}</h2>
         <p>{m.recommendation}</p>
         {planned.length > 0 && <p className="c-muted">Tool change planned for {dateTime(planned[0].planned_for)}.</p>}
+        <WearBar wear={m.current_wear_mm} limit={m.limit_mm} status={m.status} />
       </div>
     </section>
 
     {m.signals.length > 0 && <ul className="c-signals" aria-label="Warnings">{m.signals.map((s, i) => <li key={i}><AlertTriangle size={16} /> {s.message}</li>)}</ul>}
 
     <dl className="c-stats">
-      <div><dt>Wear now</dt><dd>{mm(m.current_wear_mm)}</dd><WearBar wear={m.current_wear_mm} limit={m.limit_mm} status={m.status} /></div>
+      <div><dt>Wear now</dt><dd>{mm(m.current_wear_mm)}</dd></div>
       <div><dt>Your limit{sectorNote}</dt><dd>{m.limit_mm} mm</dd></div>
       <div><dt>Wear speed</dt><dd>{m.wear_rate_mm_per_hour == null ? "—" : `${m.wear_rate_mm_per_hour.toFixed(3)} mm per cutting hour`}</dd></div>
       <div><dt>Time to limit</dt><dd>{timeLeft(m.minutes_to_limit, m.machine.shift_hours)}</dd></div>

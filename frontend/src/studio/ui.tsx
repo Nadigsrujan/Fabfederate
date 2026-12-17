@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { AlertTriangle, CircleHelp, LoaderCircle, RotateCcw } from "lucide-react";
+import { TitleBlock } from "@/portal/drawing";
 import type { PortalMeta, SectorId } from "@/portal/types";
 
 /* ---------------------------------------------------------------- data loading */
@@ -58,8 +59,8 @@ export function Empty({ children }: { children: ReactNode }) {
 
 export function PageHeading({ title, lede, actions }: { title: string; lede: string; actions?: ReactNode }) {
   return <header className="st-page-heading">
-    <div><h1>{title}</h1><p>{lede}</p></div>
-    {actions && <div className="st-page-actions">{actions}</div>}
+    <div className="st-page-text"><h1>{title}</h1><p>{lede}</p>{actions && <div className="st-page-actions">{actions}</div>}</div>
+    <TitleBlock />
   </header>;
 }
 
@@ -99,9 +100,9 @@ export function ConfirmButton({ children, confirmText, onConfirm, className = "b
 /* ---------------------------------------------------------------- domain bits */
 
 export const sectorFallback: Record<SectorId, { label: string; color: string }> = {
-  medical: { label: "Medical devices", color: "#5eead4" }, aerospace: { label: "Aerospace", color: "#93c5fd" },
-  automotive: { label: "Automotive", color: "#fca5a5" }, mould_die: { label: "Mould and die", color: "#c4b5fd" },
-  energy: { label: "Energy and heavy equipment", color: "#fcd34d" }, industrial: { label: "General industrial", color: "#d9f99d" },
+  medical: { label: "Medical devices", color: "#3a4350" }, aerospace: { label: "Aerospace", color: "#3a4350" },
+  automotive: { label: "Automotive", color: "#3a4350" }, mould_die: { label: "Mould and die", color: "#3a4350" },
+  energy: { label: "Energy and heavy equipment", color: "#3a4350" }, industrial: { label: "General industrial", color: "#3a4350" },
 };
 
 export function SectorChip({ sector, meta }: { sector: SectorId; meta?: PortalMeta | null }) {
@@ -113,7 +114,7 @@ export function SectorChip({ sector, meta }: { sector: SectorId; meta?: PortalMe
 
 export function Meter({ value, label }: { value: number; label: string }) {
   const pct = Math.round(Math.max(0, Math.min(1, value)) * 100);
-  const tone = pct >= 75 ? "var(--primary)" : pct >= 45 ? "var(--amber)" : "var(--orange)";
+  const tone = pct >= 75 ? "var(--sage)" : pct >= 45 ? "var(--amber)" : "var(--amber)";
   return <span className="st-meter" role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
     <span className="st-meter-track"><span style={{ width: `${pct}%`, background: tone }} /></span>
     <b>{pct}%</b>

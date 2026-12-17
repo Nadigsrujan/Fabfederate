@@ -1,0 +1,559 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T05:06:29+00:00",
+  "title": "Design System: FabFederate",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "paper-edge": {
+        "role": "neutral",
+        "displayName": "Paper Edge",
+        "canonical": "#f3f5f8",
+        "tonalRamp": [
+          "#20252c",
+          "#35404f",
+          "#495a74",
+          "#5b749a",
+          "#8194b1",
+          "#a9b5c6",
+          "#cfd5dd",
+          "#f1f2f4"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#14181f",
+        "tonalRamp": [
+          "#21252b",
+          "#383f4d",
+          "#4d5a70",
+          "#617394",
+          "#8594ad",
+          "#acb4c3",
+          "#d1d5dc",
+          "#f1f2f4"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#3a4350",
+        "tonalRamp": [
+          "#22262a",
+          "#3b414a",
+          "#515c6b",
+          "#67778d",
+          "#8b96a7",
+          "#afb6c0",
+          "#d2d5da",
+          "#f1f2f3"
+        ]
+      },
+      "pencil": {
+        "role": "neutral",
+        "displayName": "Pencil",
+        "canonical": "#586272",
+        "tonalRamp": [
+          "#232629",
+          "#3c4149",
+          "#545c69",
+          "#6b778a",
+          "#8d96a5",
+          "#b1b6bf",
+          "#d3d5d9",
+          "#f1f2f3"
+        ]
+      },
+      "rule-light": {
+        "role": "neutral",
+        "displayName": "Light Rule",
+        "canonical": "#e9edf2",
+        "tonalRamp": [
+          "#20262c",
+          "#36414f",
+          "#4a5c73",
+          "#5c7799",
+          "#8296b0",
+          "#aab6c6",
+          "#d0d5dd",
+          "#f1f2f4"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#d3d9e1",
+        "tonalRamp": [
+          "#22262b",
+          "#39414c",
+          "#4f5c6e",
+          "#647791",
+          "#8897aa",
+          "#adb6c2",
+          "#d1d6db",
+          "#f1f2f3"
+        ]
+      },
+      "field-stroke": {
+        "role": "neutral",
+        "displayName": "Field Stroke",
+        "canonical": "#8f9aa8",
+        "tonalRamp": [
+          "#232629",
+          "#3c4248",
+          "#545d69",
+          "#6b7989",
+          "#8e98a4",
+          "#b1b7be",
+          "#d3d6d9",
+          "#f1f2f3"
+        ]
+      },
+      "drawing-blue": {
+        "role": "primary",
+        "displayName": "Drawing Blue",
+        "canonical": "#1f5fbf",
+        "tonalRamp": [
+          "#152337",
+          "#1f3b65",
+          "#245399",
+          "#2469d1",
+          "#588cda",
+          "#91b0df",
+          "#c4d3e9",
+          "#eef1f7"
+        ]
+      },
+      "drawing-blue-deep": {
+        "role": "primary",
+        "displayName": "Deep Drawing Blue",
+        "canonical": "#184d9c",
+        "tonalRamp": [
+          "#152338",
+          "#1f3b66",
+          "#23539a",
+          "#2369d2",
+          "#568cdc",
+          "#90b0df",
+          "#c3d3e9",
+          "#eef1f7"
+        ]
+      },
+      "blue-wash": {
+        "role": "primary",
+        "displayName": "Blue Wash",
+        "canonical": "#e8f0fb",
+        "tonalRamp": [
+          "#162437",
+          "#203d65",
+          "#255597",
+          "#266dcf",
+          "#598fd9",
+          "#92b2de",
+          "#c4d3e8",
+          "#eef2f7"
+        ]
+      },
+      "critical-red": {
+        "role": "status",
+        "displayName": "Critical Red",
+        "canonical": "#c62f25",
+        "tonalRamp": [
+          "#361816",
+          "#642521",
+          "#962e27",
+          "#cc3328",
+          "#d7635b",
+          "#dd9793",
+          "#e8c7c5",
+          "#f7eeee"
+        ]
+      },
+      "soon-amber": {
+        "role": "status",
+        "displayName": "Soon Amber",
+        "canonical": "#9a5b00",
+        "tonalRamp": [
+          "#3e2b0f",
+          "#734b12",
+          "#af6d0d",
+          "#f29003",
+          "#f4aa3e",
+          "#eec181",
+          "#f0dbbd",
+          "#f9f3ec"
+        ]
+      },
+      "healthy-green": {
+        "role": "status",
+        "displayName": "Healthy Green",
+        "canonical": "#237a4b",
+        "tonalRamp": [
+          "#193325",
+          "#275d40",
+          "#328b5b",
+          "#38bd75",
+          "#67cb95",
+          "#9ad6b5",
+          "#c8e4d5",
+          "#eff6f2"
+        ]
+      },
+      "no-data-grey": {
+        "role": "status",
+        "displayName": "No-Data Grey",
+        "canonical": "#7b8592",
+        "tonalRamp": [
+          "#242628",
+          "#3e4247",
+          "#575d66",
+          "#6f7986",
+          "#9098a2",
+          "#b2b7bd",
+          "#d4d6d9",
+          "#f2f2f3"
+        ]
+      },
+      "on-ink": {
+        "role": "neutral",
+        "displayName": "On-Ink",
+        "canonical": "#f4f6f9",
+        "tonalRamp": [
+          "#1f252d",
+          "#343f51",
+          "#475a76",
+          "#57739e",
+          "#7e94b4",
+          "#a8b4c8",
+          "#cfd5de",
+          "#f0f2f4"
+        ]
+      },
+      "on-ink-muted": {
+        "role": "neutral",
+        "displayName": "On-Ink Muted",
+        "canonical": "#a9b2bf",
+        "tonalRamp": [
+          "#23262a",
+          "#3b4149",
+          "#525c6a",
+          "#69778c",
+          "#8c97a6",
+          "#b0b6c0",
+          "#d2d6da",
+          "#f1f2f3"
+        ]
+      },
+      "ink-rule": {
+        "role": "neutral",
+        "displayName": "Ink Rule",
+        "canonical": "#3a4352",
+        "tonalRamp": [
+          "#22252a",
+          "#3a404b",
+          "#505b6c",
+          "#66758f",
+          "#8995a9",
+          "#aeb5c1",
+          "#d2d5db",
+          "#f1f2f3"
+        ]
+      },
+      "ink-hover": {
+        "role": "neutral",
+        "displayName": "Ink Hover",
+        "canonical": "#222834",
+        "tonalRamp": [
+          "#21252b",
+          "#383f4d",
+          "#4d596f",
+          "#617293",
+          "#8693ac",
+          "#acb4c3",
+          "#d1d4dc",
+          "#f1f2f4"
+        ]
+      },
+      "on-ink-blue": {
+        "role": "primary",
+        "displayName": "On-Ink Blue",
+        "canonical": "#6ea0ec",
+        "tonalRamp": [
+          "#142338",
+          "#1d3b68",
+          "#20529c",
+          "#1e67d6",
+          "#538bdf",
+          "#8eafe1",
+          "#c3d2ea",
+          "#edf1f7"
+        ]
+      },
+      "on-ink-focus": {
+        "role": "primary",
+        "displayName": "On-Ink Focus",
+        "canonical": "#8fb6f2",
+        "tonalRamp": [
+          "#142239",
+          "#1c3a69",
+          "#1e519e",
+          "#1c66d9",
+          "#518ae1",
+          "#8dafe2",
+          "#c2d2ea",
+          "#edf1f7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home page headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles in Studio and the client portal, beside the title block."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Headline figures separated by rules; tool-life percentages."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings on a rule, machine and member names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, tabular numerals on."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Help text, dt labels, timestamps, legends."
+      },
+      "label": {
+        "displayName": "Title-block Label",
+        "purpose": "Uppercase field labels in title blocks and column heads only."
+      },
+      "dimension": {
+        "displayName": "Dimension",
+        "purpose": "Geist Mono figures printed on the wear dimension; also code."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dialog",
+        "value": "0 16px 40px rgba(20, 24, 31, .25)",
+        "purpose": "Phone-access dialog."
+      },
+      {
+        "name": "popover",
+        "value": "0 10px 28px rgba(20, 24, 31, .16)",
+        "purpose": "Studio overflow menu."
+      },
+      {
+        "name": "tooltip",
+        "value": "0 8px 22px rgba(20, 24, 31, .22)",
+        "purpose": "Ink tooltips on hint buttons."
+      },
+      {
+        "name": "tab-indicator",
+        "value": "inset 0 3px 0 #1f5fbf",
+        "purpose": "Active bottom-tab marker line."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state",
+        "value": ".15s to .16s ease",
+        "purpose": "Background, border and colour changes on buttons, toggles, drop zones."
+      },
+      {
+        "name": "nudge",
+        "value": "transform .2s ease-out",
+        "purpose": "Arrow nudges 3px on home role links."
+      },
+      {
+        "name": "live-pulse",
+        "value": "2s ease-out infinite",
+        "purpose": "Live ledger dot; off under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "client-phone",
+        "value": "640px",
+        "purpose": "Client bottom tab bar at and below."
+      },
+      {
+        "name": "studio-phone",
+        "value": "820px",
+        "purpose": "Studio bottom tab bar at and below."
+      },
+      {
+        "name": "single-column",
+        "value": "980px",
+        "purpose": "Studio two-column grids collapse."
+      },
+      {
+        "name": "fleet-side",
+        "value": "1000px",
+        "purpose": "Client fleet gains the 330px side column."
+      },
+      {
+        "name": "short-nav",
+        "value": "1400px",
+        "purpose": "Studio nav switches to short labels."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action per view, beside the page title or at the foot of a form.",
+      "html": "<button class=\"ds-btn-primary\">Run training round</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;border:1px solid #1f5fbf;border-radius:2px;background:#1f5fbf;color:#fff;font:600 15px/1.2 'Geist Variable',system-ui,sans-serif;cursor:pointer;transition:background-color .16s,border-color .16s}.ds-btn-primary:hover{background:#184d9c;border-color:#184d9c}.ds-btn-primary:focus-visible{outline:2px solid #1f5fbf;outline-offset:4px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary actions: ink frame on paper.",
+      "html": "<button class=\"ds-btn-outline\">Add machine</button>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;border:1px solid #14181f;border-radius:2px;background:#fff;color:#14181f;font:600 15px/1.2 'Geist Variable',system-ui,sans-serif;cursor:pointer;transition:background-color .16s}.ds-btn-outline:hover{background:#f3f5f8}.ds-btn-outline:focus-visible{outline:2px solid #1f5fbf;outline-offset:4px}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive actions such as leaving the federation.",
+      "html": "<button class=\"ds-btn-danger\">Leave and delete data</button>",
+      "css": ".ds-btn-danger{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1px solid #c62f25;border-radius:2px;background:#fff;color:#c62f25;font:600 15.5px/1.2 'Geist Variable',system-ui,sans-serif;cursor:pointer}.ds-btn-danger:hover{background:color-mix(in srgb,#c62f25 8%,#fff)}.ds-btn-danger:focus-visible{outline:2px solid #1f5fbf;outline-offset:4px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Labelled field; 16px text so phones do not zoom.",
+      "html": "<label class=\"ds-field\">Machine name<input placeholder=\"Implant 5-axis cell A\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:6px;font:500 14.5px 'Geist Variable',system-ui,sans-serif;color:#14181f}.ds-field input{min-height:46px;padding:0 12px;border:1px solid #8f9aa8;border-radius:2px;background:#fff;color:#14181f;font:400 16px 'Geist Variable',system-ui,sans-serif}.ds-field input::placeholder{color:#586272}.ds-field input:focus{border-color:#1f5fbf;outline:2px solid #1f5fbf;outline-offset:0}"
+    },
+    {
+      "name": "Ink Bar",
+      "kind": "nav",
+      "refersTo": "ink-bar",
+      "description": "Sticky top bar: wordmark, sections with a light-blue active underline, bar actions.",
+      "html": "<nav class=\"ds-inkbar\"><span class=\"ds-inkbar-brand\"><i>FF</i>FabFederate</span><a class=\"on\" href=\"#\">Fleet</a><a href=\"#\">Plan</a><a href=\"#\">Data</a><button>Open on phone</button></nav>",
+      "css": ".ds-inkbar{display:flex;align-items:stretch;gap:4px;min-height:60px;padding:0 24px;background:#14181f;color:#f4f6f9;font:500 14.5px 'Geist Variable',system-ui,sans-serif}.ds-inkbar-brand{display:flex;align-items:center;gap:10px;margin-right:20px;font:650 19px/1 'Geist Variable',system-ui,sans-serif;letter-spacing:-.02em}.ds-inkbar-brand i{display:grid;width:34px;height:34px;place-items:center;border:1px solid #a9b2bf;font:600 15px/1 'Geist Variable',system-ui,sans-serif;font-style:normal}.ds-inkbar a{display:flex;align-items:center;padding:0 12px;color:#a9b2bf;text-decoration:none;border-block:3px solid transparent}.ds-inkbar a:hover{color:#f4f6f9}.ds-inkbar a.on{color:#f4f6f9;border-bottom-color:#6ea0ec}.ds-inkbar a:focus-visible,.ds-inkbar button:focus-visible{outline:2px solid #8fb6f2;outline-offset:2px}.ds-inkbar button{align-self:center;margin-left:auto;min-height:40px;padding:0 14px;border:1px solid #3a4352;border-radius:2px;background:transparent;color:#f4f6f9;font:inherit;cursor:pointer}.ds-inkbar button:hover{border-color:#a9b2bf;background:#222834}"
+    },
+    {
+      "name": "Bottom Tab Bar",
+      "kind": "nav",
+      "refersTo": "tab-bar-item-active",
+      "description": "Phone navigation below 641px (client) / 821px (Studio).",
+      "html": "<nav class=\"ds-tabbar\"><a class=\"on\" href=\"#\">Fleet</a><a href=\"#\">Plan</a><a href=\"#\">Data</a><a href=\"#\">Activity</a></nav>",
+      "css": ".ds-tabbar{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid #14181f;background:#fff;font:500 12.5px 'Geist Variable',system-ui,sans-serif}.ds-tabbar a{display:flex;min-height:62px;align-items:center;justify-content:center;color:#586272;text-decoration:none}.ds-tabbar a:hover{color:#14181f}.ds-tabbar a.on{color:#1f5fbf;font-weight:600;background:#e8f0fb;box-shadow:inset 0 3px 0 #1f5fbf}.ds-tabbar a:focus-visible{outline:2px solid #1f5fbf;outline-offset:-2px}"
+    },
+    {
+      "name": "Status Tag",
+      "kind": "chip",
+      "refersTo": "status-tag",
+      "description": "Wear status: colour always paired with its word.",
+      "html": "<span class=\"ds-status crit\"><i></i>Change now</span> <span class=\"ds-status soon\"><i></i>Change soon</span> <span class=\"ds-status watch\"><i></i>Watch</span> <span class=\"ds-status ok\"><i></i>Healthy</span>",
+      "css": ".ds-status{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1.5px solid currentColor;font:700 13.5px 'Geist Variable',system-ui,sans-serif;white-space:nowrap}.ds-status i{width:8px;height:8px;background:currentColor}.ds-status.crit{color:#c62f25}.ds-status.soon{color:#9a5b00}.ds-status.watch{color:#14181f}.ds-status.ok{color:#237a4b}"
+    },
+    {
+      "name": "Title Block",
+      "kind": "custom",
+      "refersTo": "title-block-label",
+      "description": "Drawing title block beside every page title.",
+      "html": "<dl class=\"ds-tb\"><div><dt>Company</dt><dd>Sushrut MedTech</dd></div><div><dt>Sector</dt><dd>Medical devices</dd></div><div><dt>Wear limit</dt><dd>0.16 mm</dd></div><div><dt>Model in service</dt><dd>v2</dd></div></dl>",
+      "css": ".ds-tb{display:inline-grid;grid-template-columns:repeat(2,minmax(120px,auto));margin:0;border:1.5px solid #14181f;font-family:'Geist Variable',system-ui,sans-serif}.ds-tb div{padding:7px 12px 8px;border-right:1px solid #14181f;border-bottom:1px solid #14181f}.ds-tb div:nth-child(2n){border-right:0}.ds-tb div:nth-last-child(-n+2){border-bottom:0}.ds-tb dt{color:#586272;font:600 11.5px/1.2 'Geist Variable',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}.ds-tb dd{margin:3px 0 0;font-size:15px;font-weight:600;color:#14181f}"
+    },
+    {
+      "name": "Wear Dimension",
+      "kind": "custom",
+      "refersTo": "machine-sheet",
+      "description": "Signature: tool wear as a dimensioned callout with the sector limit dashed in red.",
+      "html": "<svg class=\"ds-wear\" viewBox=\"0 0 320 62\" role=\"img\" aria-label=\"Wear 0.111 mm of a 0.16 mm limit\"><defs><marker id=\"dsa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1.5 10 5 0 8.5Z\" fill=\"#14181f\"/></marker></defs><rect x=\"10\" y=\"46\" width=\"300\" height=\"9\" fill=\"#e9edf2\"/><rect x=\"10\" y=\"46\" width=\"185\" height=\"9\" fill=\"#237a4b\"/><line class=\"ext\" x1=\"10\" y1=\"20\" x2=\"10\" y2=\"58\"/><line class=\"ext\" x1=\"195\" y1=\"20\" x2=\"195\" y2=\"58\"/><line class=\"lim\" x1=\"278\" y1=\"2\" x2=\"278\" y2=\"60\"/><text class=\"limt\" x=\"274\" y=\"11\" text-anchor=\"end\">limit 0.16 mm</text><line class=\"dim\" x1=\"11\" y1=\"30\" x2=\"194\" y2=\"30\" marker-start=\"url(#dsa)\" marker-end=\"url(#dsa)\"/><text class=\"dimt\" x=\"102\" y=\"25\" text-anchor=\"middle\">0.111 mm</text></svg>",
+      "css": ".ds-wear{display:block;width:100%;max-width:520px;height:auto;overflow:visible}.ds-wear .ext{stroke:#14181f;stroke-width:1}.ds-wear .dim{stroke:#14181f;stroke-width:1.2}.ds-wear .lim{stroke:#c62f25;stroke-width:1.5;stroke-dasharray:5 3}.ds-wear .dimt{fill:#14181f;font:600 15px 'Geist Mono Variable',ui-monospace,monospace}.ds-wear .limt{fill:#c62f25;font:600 12.5px 'Geist Mono Variable',ui-monospace,monospace}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Engineering Drawing Sheet",
+    "overview": "Every screen reads like a drawing the shop floor already knows how to read: white paper, ink linework, a title block in the corner, and measurements given as dimensions rather than gauges. The system refuses the category default of a dark dashboard of glowing tiles and nested cards. Structure comes from rules, not boxes; a section is a heading sitting on a line, and headline figures are separated by thin vertical rules instead of being boxed into tiles.\n\nDensity is calm and legible in a lit room and on a projector: 15px body, generous 28 to 40px gaps between sections, 44px minimum targets everywhere. Colour is almost entirely ink on paper. One drawing blue marks what can be acted on or what is selected; red, amber and green appear only to carry wear status, never as decoration. Geist carries every word; Geist Mono is reserved for code and for the figures printed on wear dimensions, where it reads as a draughtsman's lettering.\n\nThe signature is the wear dimension: tool wear drawn as a dimensioned callout with arrowheads from zero to the current wear, a filled stock bar, and a dashed red extension line at the sector's wear limit.",
+    "keyCharacteristics": [
+      "White paper ground, ink (#14181f) top bars and linework, 1px rules between everything.",
+      "One action colour: drawing blue, for buttons, links, selection and the active tab.",
+      "Status colour is semantic only and always paired with words (\"Change now\", \"Change soon\", \"Watch\", \"Healthy\").",
+      "Title blocks (ruled label/value grids) beside every page title.",
+      "Square drawing corners (2px); circles only where a drawing uses them (step numbers, timeline nodes, toggles).",
+      "Tabular numerals everywhere."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Drawing blue means \"you can act here\" or \"this is selected\". It never colours a heading, a figure or a status.",
+        "section": "colors"
+      },
+      {
+        "name": "The Status Is Words Rule",
+        "body": "Red, amber and green appear only with the status word beside them, and \"Watch\" is plain ink. No colour carries meaning on its own.",
+        "section": "colors"
+      },
+      {
+        "name": "The Neutral Sector Rule",
+        "body": "Every sector swatch is graphite (#3a4350) and the sector is named in text. Sectors are not colour-coded.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Body sets `font-variant-numeric: tabular-nums`; numbers line up in every list, table and figure row.",
+        "section": "typography"
+      },
+      {
+        "name": "The Uppercase Belongs To The Title Block Rule",
+        "body": "Small uppercase tracked text is reserved for title-block labels and column heads. It never sits above a heading as a decorative tag.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Sheet Rule",
+        "body": "Nothing on the paper casts a shadow at rest. Only dialogs, popovers and tooltips float, and their shadows are soft and ink-tinted.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** open every page with title and lede left, a title block right, closed by a 2px ink rule.",
+      "**Do** show tool wear with the wear dimension, limit dashed in red, figures in Geist Mono.",
+      "**Do** separate sections and figures with 1px rules (#d3d9e1 / #e9edf2) instead of boxes.",
+      "**Do** keep drawing blue (#1f5fbf) for actions and selection, and pair every status colour with its status word.",
+      "**Do** keep every target at least 44px and move navigation to the bottom tab bar below 641px (client) and 821px (Studio).",
+      "**Do** name the sector in text next to a graphite (#3a4350) swatch."
+    ],
+    "donts": [
+      "**Don't** build a dark dashboard of glowing tiles or nest cards inside cards.",
+      "**Don't** colour headings, figures or decoration blue; blue means action or selection.",
+      "**Don't** use red for anything but \"Change now\", the wear limit, destructive actions and errors.",
+      "**Don't** colour-code sectors.",
+      "**Don't** put small uppercase tags above headings; uppercase is for title-block labels and column heads.",
+      "**Don't** cast shadows on anything that sits on the sheet; only dialogs, popovers and tooltips float.",
+      "**Don't** round corners beyond 2px except the circles a drawing uses (step numbers, nodes, toggles)."
+    ]
+  }
+}

@@ -1,7 +1,8 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { Activity as ActivityIcon, ArrowLeftRight, CalendarClock, Factory, Home, IndianRupee, ShieldCheck } from "lucide-react";
+import { Activity as ActivityIcon, ArrowLeftRight, CalendarClock, Factory, IndianRupee, ShieldCheck } from "lucide-react";
 import { portalApi } from "@/portal/api";
 import { PhoneAccess } from "@/portal/PhoneAccess";
+import { TitleBlockProvider } from "@/portal/drawing";
 import type { OrgSummary, PortalMeta } from "@/portal/types";
 import { ErrorState, Loading, SectorChip, go, orgHref, rememberOrg, storedOrg, usePolling } from "./shared";
 import { CompanyPicker } from "./Onboarding";
@@ -70,35 +71,33 @@ function OrgShell({ orgId, view, meta }: { orgId: string; view: string[]; meta: 
     </Ctx.Provider>;
   }
 
+  const sector = data ? meta?.sectors[data.org.sector] : undefined;
+  const titleRows = data ? [
+    { label: "Company", value: data.org.name },
+    { label: "Sector", value: sector ? `${sector.label} · ${sector.standard}` : data.org.sector },
+    { label: "Wear limit", value: sector ? `${sector.limit_mm} mm` : "—" },
+    { label: "Model in service", value: meta?.deployed_version ? `v${meta.deployed_version}` : "—" },
+  ] : [];
+
   return <div className="c-app">
     <a className="skip-link" href="#client-main" onClick={(e) => { e.preventDefault(); document.getElementById("client-main")?.focus(); }}>Skip to content</a>
-    <aside className="c-side" aria-label="Client portal">
-      <a className="c-brand" href="#/"><span className="c-brand-mark" aria-hidden="true">FF</span><span>FabFederate<small>Member portal</small></span></a>
-      <nav className="c-nav" aria-label="Sections">
-        {TABS.map(({ id, label, icon: Icon }) => <a key={id || "fleet"} href={orgHref(orgId, ...(id ? [id] : []))}
-          className={tab === id ? "active" : ""} aria-current={tab === id ? "page" : undefined}><Icon size={18} /><span>{label}</span></a>)}
-      </nav>
-      <div className="c-side-foot">
-        <button type="button" className="c-link" onClick={switchCompany}><ArrowLeftRight size={15} /> Switch company</button>
-        <a className="c-link" href="#/"><Home size={15} /> FabFederate home</a>
+    <header className="c-bar">
+      <a className="c-brand" href="#/" aria-label="FabFederate home"><span className="c-brand-mark" aria-hidden="true">FF</span><span className="c-hide-sm">FabFederate</span></a>
+      <div className="c-top-org">
+        <strong>{data?.org.name ?? orgId}</strong>
+        {data && <SectorChip sector={data.org.sector} meta={meta} small />}
       </div>
-    </aside>
-    <div className="c-main-wrap">
-      <header className="c-top">
-        <div className="c-top-org">
-          <strong>{data?.org.name ?? orgId}</strong>
-          {data && <SectorChip sector={data.org.sector} meta={meta} small />}
-        </div>
-        <div className="c-top-actions">
-          <span className="c-hide-sm"><PhoneAccess /></span>
-          <button type="button" className="c-icon-btn c-show-sm" onClick={switchCompany} aria-label="Switch company"><ArrowLeftRight size={18} /></button>
-        </div>
-      </header>
+      <nav className="c-tabbar" aria-label="Sections">
+        {TABS.map(({ id, label, icon: Icon }) => <a key={id || "fleet"} href={orgHref(orgId, ...(id ? [id] : []))}
+          className={tab === id ? "active" : ""} aria-current={tab === id ? "page" : undefined}><Icon size={19} /><span>{label}</span></a>)}
+      </nav>
+      <div className="c-top-actions">
+        <span className="c-hide-sm"><PhoneAccess /></span>
+        <button type="button" className="c-icon-btn" onClick={switchCompany} aria-label="Switch company" title="Switch company"><ArrowLeftRight size={18} /></button>
+      </div>
+    </header>
+    <TitleBlockProvider rows={titleRows}>
       <main id="client-main" className="c-main" tabIndex={-1}>{body}</main>
-    </div>
-    <nav className="c-tabbar" aria-label="Sections">
-      {TABS.map(({ id, label, icon: Icon }) => <a key={id || "fleet"} href={orgHref(orgId, ...(id ? [id] : []))}
-        className={tab === id ? "active" : ""} aria-current={tab === id ? "page" : undefined}><Icon size={20} /><span>{label}</span></a>)}
-    </nav>
+    </TitleBlockProvider>
   </div>;
 }

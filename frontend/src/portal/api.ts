@@ -56,7 +56,7 @@ export const statusLabel: Record<string, string> = {
   critical: "Change now", replace_soon: "Change soon", watch: "Watch", healthy: "Healthy", no_data: "No data",
 };
 export const statusColor: Record<string, string> = {
-  critical: "var(--danger)", replace_soon: "var(--orange)", watch: "var(--amber)", healthy: "var(--primary)", no_data: "var(--neutral-trace)",
+  critical: "var(--danger)", replace_soon: "var(--amber)", watch: "var(--foreground)", healthy: "var(--sage)", no_data: "var(--neutral-trace)",
 };
 
 export function timeAgo(iso: string | null | undefined): string {

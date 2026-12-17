@@ -1,8 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  Activity, ArrowDown, BellRing, CalendarClock, CheckCircle2, Cpu, Database, Factory, FlaskConical, Gauge, Globe2, GraduationCap,
-  Network, RefreshCw, Rocket, Scale, Send, ShieldCheck, Undo2, Users, Wrench,
-} from "lucide-react";
+import { Activity, ArrowDown, ArrowUp, BellRing, CalendarClock, CheckCircle2, Cpu, Database, Factory, FlaskConical, Gauge, Globe2, GraduationCap, Network, RefreshCw, Rocket, Scale, Send, ShieldCheck, Undo2, Users, Wrench } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { portalApi, timeAgo } from "@/portal/api";
 import type { LedgerEvent } from "@/portal/types";
@@ -153,9 +150,9 @@ function FlowDiagram() {
     </svg>
     <ol className="st-flow-mobile" aria-hidden="true">
       <li className="is-member"><strong>Each member factory</strong><span>Readings locked in its own vault. They never leave the site.</span></li>
-      <li className="is-up">Model updates (a few KB) go up</li>
+      <li className="is-up"><ArrowUp size={16} aria-hidden="true" /> Model updates (a few KB) go up</li>
       <li className="is-hub"><strong>FabFederate hub</strong><span>Combines updates, tests on a public machine, deploys if better. Holds no raw readings.</span></li>
-      <li className="is-down">Improved model and wear alerts come back to every member</li>
+      <li className="is-down"><ArrowDown size={16} aria-hidden="true" /> Improved model and wear alerts come back to every member</li>
     </ol>
     <figcaption className="st-chart-legend">
       <span><i style={{ background: "var(--amber)" }} /> model updates (a few KB) go up</span>

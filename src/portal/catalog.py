@@ -11,17 +11,17 @@ WEAR_UNIT = 'mm'
 # Flank-wear limits are configurable defaults, chosen relative to the NUAA demo wear range.
 # They are not certified thresholds; tighter sectors replace tools earlier.
 SECTORS = {
-    'medical': dict(label='Medical devices', standard='ISO 13485', limit_mm=0.16, color='#5eead4',
+    'medical': dict(label='Medical devices', standard='ISO 13485', limit_mm=0.16, color='#3a4350',
                     description='Implants and surgical instruments: tightest surface and dimension tolerance.'),
-    'aerospace': dict(label='Aerospace', standard='AS9100', limit_mm=0.18, color='#93c5fd',
+    'aerospace': dict(label='Aerospace', standard='AS9100', limit_mm=0.18, color='#3a4350',
                       description='Titanium and nickel alloys; scrap is expensive and traceability mandatory.'),
-    'automotive': dict(label='Automotive', standard='IATF 16949', limit_mm=0.20, color='#fca5a5',
+    'automotive': dict(label='Automotive', standard='IATF 16949', limit_mm=0.20, color='#3a4350',
                        description='High-volume parts; balance tool cost against line stoppage.'),
-    'mould_die': dict(label='Mould and die', standard='ISO 9001', limit_mm=0.20, color='#c4b5fd',
+    'mould_die': dict(label='Mould and die', standard='ISO 9001', limit_mm=0.20, color='#3a4350',
                       description='Hardened steels with long finishing passes.'),
-    'energy': dict(label='Energy and heavy equipment', standard='ISO 9001', limit_mm=0.22, color='#fcd34d',
+    'energy': dict(label='Energy and heavy equipment', standard='ISO 9001', limit_mm=0.22, color='#3a4350',
                    description='Large components such as turbine and pump parts.'),
-    'industrial': dict(label='General industrial', standard='ISO 9001', limit_mm=0.24, color='#d9f99d',
+    'industrial': dict(label='General industrial', standard='ISO 9001', limit_mm=0.24, color='#3a4350',
                        description='Job shops and general machining.'),
 }
 
