@@ -1,0 +1,34 @@
+{
+  "schema": "lexsi.provenance/1",
+  "library": "curatorkit",
+  "version": "0.1.30",
+  "git_sha": null,
+  "created_at": "2026-12-17T04:45:51Z",
+  "base_model": null,
+  "method": "curate",
+  "inputs": [
+    {
+      "kind": "dataset",
+      "ref": "C:\\Users\\shlok\\Documents\\Fabfederate\\datasets\\fabfederate-wear-qa\\raw\\fabfederate_wear_qa.jsonl",
+      "config": null,
+      "provenance": null
+    }
+  ],
+  "params": {
+    "generator_model": null,
+    "judge_model": null,
+    "grpo_scoring_model": null,
+    "export_formats": [
+      "alpaca",
+      "sharegpt"
+    ],
+    "output_split": {
+      "train": 0.8,
+      "val": 0.1,
+      "test": 0.1
+    },
+    "output_split_group": null,
+    "output_split_near_dup_threshold": 0.8,
+    "pipeline_config_hash": "4413fdebe114e13b"
+  }
+}
